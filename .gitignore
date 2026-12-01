@@ -1,0 +1,20 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.pyc
+.venv/
+data/raw/
+data/private/
+*.mp4
+*.mov
+*.bag
+*.mcap
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
