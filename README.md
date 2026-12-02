@@ -27,4 +27,15 @@ synthetic/            images rendered from the Gazebo campus world (domain rando
 The ROS 2 nodes that run on the robot live in campus-delivery-robot (one robot workspace); this repo is
 for training and evaluation, which need heavy GPU dependencies.
 
+## Status (2026-12-02)
+
+The perception **MVP runs in simulation** in
+[campus-delivery-robot/cart_perception](https://github.com/pnw-delivery-robot/campus-delivery-robot/tree/main/cart_perception):
+LiDAR obstacle detection and tracking, ToF curb/drop-off detection, a camera overlay that projects LiDAR
+tracks into the image, and a safety monitor that stops the cart. It is scored against Gazebo ground truth
+on the PNW campus world with walking people (`tests/campus_perception_eval.py`, simulation only).
+
+Next here: RF-DETR on real (blurred) campus images, the rosbag-based evaluation for real data, and
+synthetic images from the campus world for pre-training.
+
 License: Apache-2.0.
