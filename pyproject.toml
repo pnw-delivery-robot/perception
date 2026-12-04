@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pnw-perception"
+version = "0.1.0"
+description = "Perception evaluation and dataset tools for the PNW campus delivery robot"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+# Licences checked 2026-12-02: numpy BSD-3-Clause, PyYAML MIT, rosbags Apache-2.0.
+dependencies = [
+    "numpy",
+    "pyyaml",
+    "rosbags>=0.11",
+]
+
+[project.optional-dependencies]
+# opencv-python: Apache-2.0. The YuNet face model (opencv_zoo) is MIT; it is downloaded, never committed.
+blur = ["opencv-python"]
+# RF-DETR Nano/Small/Medium/Large are Apache-2.0. Never install `rfdetr[plus]` (PML licence).
+# No Ultralytics/YOLO anywhere in this repo (AGPL-3.0).
+detector = ["rfdetr", "pillow"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["perception*"]
+
+[tool.setuptools.package-data]
+"perception.eval" = ["msgs/*.msg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

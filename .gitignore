@@ -18,3 +18,5 @@ weights/
 *.pt
 *.pth
 *.onnx
+*.egg-info/
+.pytest_cache/
