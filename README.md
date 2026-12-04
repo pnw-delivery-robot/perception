@@ -3,7 +3,10 @@
 Detector training, evaluation and LiDAR-camera fusion for the PNW campus delivery robot
 (AI / Perception team: Jih, Justin; funded by a PNW Undergraduate Research grant).
 
-Hardware: Jetson Orin Nano Super, Luxonis OAK-D Lite, Slamtec RPLIDAR C1, 2 × TF-Luna (curb ToF).
+Hardware (D-015, D-017 in campus-delivery-robot): two computers. A Raspberry Pi 5 runs the parts that must
+stop the cart with the Jetson off: Slamtec RPLIDAR C1, Unitree L2 3D LiDAR (approved, not bought),
+2 × VL53L1X curb ToF sensors read as two zones each. A Jetson Orin Nano Super runs the Luxonis OAK-D Lite,
+the detector and the fusion.
 Detector: RF-DETR (Nano/Small/Medium/Large detection are Apache-2.0; do **not** install `rfdetr[plus]`,
 its extra sizes are under a different licence).
 
@@ -15,13 +18,21 @@ its extra sizes are under a different licence).
 - Simulation data is for development, never for performance claims. Report results per lighting preset.
 - Evaluation method and targets: the `perception-eval` skill in campus-delivery-robot.
 
-## Layout (suggested)
+## Layout
 
 ```
-perception/           Python package: dataset tools, blur, training configs, fusion
-configs/              RF-DETR training configs
-eval/                 evaluation harness, per-lighting reports
-synthetic/            images rendered from the Gazebo campus world (domain randomized lighting/clutter)
+perception/eval/      score a recorded rosbag against a ground-truth source (no ROS needed): python -m perception.eval
+perception/blur/      blur faces and plates in every image topic of a bag, fail-closed: python -m perception.blur
+eval/                 how to record and score a simulator bag (eval/README.md), per-lighting reports
+tests/                pytest, synthetic messages and images only
+configs/              RF-DETR training configs (not started)
+synthetic/            images rendered from the Gazebo campus world (not started)
+```
+
+```bash
+py -3.13 -m venv .venv                      # Windows; python3 -m venv .venv elsewhere
+.venv/Scripts/pip install -e ".[dev,blur]"  # .venv/bin/pip on Linux/macOS; add "detector" for RF-DETR
+.venv/Scripts/python -m pytest -q
 ```
 
 The ROS 2 nodes that run on the robot live in campus-delivery-robot (one robot workspace); this repo is
@@ -35,7 +46,9 @@ LiDAR obstacle detection and tracking, ToF curb/drop-off detection, a camera ove
 tracks into the image, and a safety monitor that stops the cart. It is scored against Gazebo ground truth
 on the PNW campus world with walking people (`tests/campus_perception_eval.py`, simulation only).
 
-Next here: RF-DETR on real (blurred) campus images, the rosbag-based evaluation for real data, and
-synthetic images from the campus world for pre-training.
+Here (in progress): the bag-based evaluation (ported from the live simulator scorer, not yet checked
+against a live run; ground truth for real data not decided) and the blurring pipeline (tested on synthetic
+images only; not to be run on real footage until the IRB question is settled). Next: RF-DETR on real
+(blurred) campus images. Plan: `docs/perception-plan.md`.
 
 License: Apache-2.0.
