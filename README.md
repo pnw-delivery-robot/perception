@@ -4,7 +4,7 @@ Detector training, evaluation and LiDAR-camera fusion for the PNW campus deliver
 (AI / Perception team: Jih, Justin; funded by a PNW Undergraduate Research grant).
 
 The cart: two driven wheels, two casters at the back and two small wheels in front that keep it from tipping. Its
-[design](https://github.com/pnw-delivery-robot/campus-delivery-robot/pull/73) is current but not ready to build, and no
+[design](https://github.com/pnw-delivery-robot/campus-delivery-robot/blob/main/docs/cart-explained.md) is current but not ready to build, and no
 cart exists yet. Sensor positions live only in `params/cart.yaml` in campus-delivery-robot.
 
 | Computer | What it runs | Sensors |
