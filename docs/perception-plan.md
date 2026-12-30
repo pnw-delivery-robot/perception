@@ -81,7 +81,7 @@ The project has no way to score real data yet, and every number for the paper de
   **The whole curb design rests on this test.**
 - **B3. Unitree L2 bench checks** (from D-017):
   - the driver runs at full rate on the Pi under Jazzy, with sane time stamps
-  - a plank at 0.40–0.46 m, approached at 0.85 m/s, at noon and at night
+  - a plank at 0.40–0.46 m, approached at 0.60 m/s (top speed), at noon and at night
   - a wheel stop, a scooter deck and dark wet asphalt
   - the sensor facing low sun; a cold start
   - no false stops on a curb ramp
@@ -125,7 +125,7 @@ from wheel odometry, the IMU and the LiDAR, and pick up GPS when the cart reache
   Student Union start area is what positions the cart before it has GPS, so it is part of driving (Gate 5), not
   only of the drift number. Then on rig or cart recordings: slam_toolbox against RTAB-Map, pick one, map the
   route, measure drift against RTK where there is a fix.
-- **E4.** Measure whether a Pi 5 carries Nav2 at 0.85 m/s (fallback: the planner on the Jetson). Include SLAM or
+- **E4.** Measure whether a Pi 5 carries Nav2 at 0.55 m/s (its normal speed) (fallback: the planner on the Jetson). Include SLAM or
   map-based localisation in that load.
 
 ### F. Open problems in simulation (do now, while waiting for parts) — owner: ___

@@ -81,7 +81,7 @@ Sensors (`params/cart.yaml` → `sensors`; datasheet sources in `docs/sensors.md
   median of 3; walking-pace limit while the ground slopes. Drops under ~6 cm are not flagged by design.
 - `front_clearance`/`sweep3d.py`: follows the ground outward in 10 cm steps (max rise 0.12 m/m); > 8 cm above
   ground = obstacle; nothing under 8 cm reported unless it is a full-width step ≥ 4 cm (a 5 cm plank is missed).
-- `safety_monitor`: corridor = cart width + 15 cm; stop distance v²/2a + 0.3 s·v + 0.6 m (min 0.8 m), a = 2.5 m/s²;
+- `safety_monitor`: corridor = cart width + 15 cm; stop distance v²/2a + 0.3 s·v + 0.6 m (min 0.8 m), a = 0.8 m/s² (assumed, not measured);
   takes `min(2D, 3D)` clearance; with the L2 fitted, no fresh cloud (> 1 s) = no driving. Can add stops, never
   remove one.
 - `camera_fusion`: projects LiDAR tracks into the image; `detector:=rfdetr` loads `RFDETRNano` (COCO
@@ -136,14 +136,14 @@ Sensors (`params/cart.yaml` → `sensors`; datasheet sources in `docs/sensors.md
 
 - Position error 0.15 m (above). Cost of the `possible_ground` label with people on ramps not measured.
 - VL53L1X two-zone read on the Pi's I2C pins: untested on hardware (sun, wet ground); needs a driver that
-  publishes near and far ranges. **The whole curb design depends on it.** Braking at 2.5 m/s² also untested.
+  publishes near and far ranges. **The whole curb design depends on it.** Braking at 2.2 m/s² (`max_decel`) also untested.
 - Unitree L2 bench checks before the cart may rely on it (D-017): driver at full rate on Pi 5 under Jazzy with
-  sane timestamps; a plank at 0.40–0.46 m approached at 0.85 m/s at noon and at night; wheel stop, scooter deck,
+  sane timestamps; a plank at 0.40–0.46 m approached at 0.60 m/s (top speed) at noon and at night; wheel stop, scooter deck,
   dark wet asphalt; low sun; cold start; no false stops on a curb ramp; measure range noise (the 8 cm floor
   assumes 2 cm); check the unit's size before the bracket.
 - Nothing looks behind the cart; decide after first drives (slow on-the-spot turns or the $30 rear camera back).
 - Nothing localises the cart: `robot_localization` on `/gps/fix` + `/imu` + `/odom`, then Nav2's GPS tutorial
-  (Perception + Routing). Whether a Pi 5 carries Nav2 at 0.85 m/s is unmeasured (fallback: planner on the Jetson).
+  (Perception + Routing). Whether a Pi 5 carries Nav2 at 0.55 m/s is unmeasured (fallback: planner on the Jetson).
   Routing is blocked on us for localisation and a map. GPS may be lost under covered walkways near SULB.
 - Route survey (campus-delivery-robot#14, Jih, Justin, Andre) planned Friday 2026-12-04: curbs, ramps, lips,
   doors; blurred before commit. Sim campus lacks covered walkways, real facades, pavers, real furniture positions.
